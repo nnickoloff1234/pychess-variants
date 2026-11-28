@@ -74,7 +74,8 @@ again follows the line, with focus staying on it.
 
 ### Requirement: The board can be played from the keyboard
 
-Every board SHALL be one Tab stop under a level 2 heading "Board", starting on the user's king and
+Every board SHALL be one Tab stop under a level 2 heading "Board" that the page gives it (one level
+below the captcha's heading on the forum), starting on the user's king and
 returning to the square last left. While it has focus:
 
 - the arrow keys SHALL move one square, up always away from the user, reading each square with its

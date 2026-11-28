@@ -2264,6 +2264,15 @@ views, not one composed view: the pockets sit apart from the board, with clocks 
       "leaving list"; `l` jumps list to list; typed `e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5` presented all
       seven, both `Nxd5`. Bughouse analysis headings: Analysis, Board A, Board B, Board A: Summary,
       Board B: Summary.
+- [x] 4F.17 **The keyboard board's heading is the page's too — Nikolay 2026-11-28, reviewing #2442.**
+      The layer built "Board" / "Board A" from its board name and took a `level` parameter for the
+      forum. Both are gone: each page puts the heading before `boardView()` ("Board", or "Board A" /
+      "Board B" on two-board pages; the forum one level below its captcha heading, before the
+      board so the keyboard host stays the board's next sibling). Same headings as before.
+      **Verified 2026-11-28:** headings on chess analysis, bughouse analysis, puzzle, a finished
+      round and the forum reply captcha; layouts unchanged on desktop, the phone window and the
+      forum; Orca: "Board heading level 2", Tab, "e1 White king push button"; on the forum "White
+      to checkmate in one move heading level 3", "Board heading level 4", Tab, "d4 White king".
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
