@@ -2392,6 +2392,12 @@ pages and the constructors between no longer carry it.
 - [x] 4F.26 **Shorter CSS comments — Nikolay 2026-12-06, reviewing #2442.** The `site.css`
       selector's comment is one short line; the `pockets.css` wrapper comment is two lines, its
       measurements and reasoning moved into 4F.18.
+- [x] 4F.27 **The embed's board heading is its h1 — Nikolay 2026-12-06, reviewing #2442.** The
+      embed is a document of its own (a frame) with no other heading, so its "Board" heading is
+      level 1, not 2. `renderAnalysisPage` puts the move input before the underboard with
+      `[placeholder, parts.underboard].flat()`. **Verified:** crazyhouse analysis underboard is
+      the move input, then the tabs and panels as before; the embed of f9QBJFHJ has one heading,
+      "Board" h1, and the 64-button layer.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
