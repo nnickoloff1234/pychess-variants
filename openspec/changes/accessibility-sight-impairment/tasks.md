@@ -2346,6 +2346,28 @@ pages and the constructors between no longer carry it.
       offers a draw"; typed `resign` ended it, "Black resigned • White won" in both windows.
       Unlike the button, a typed draw does not show the "Draw offer sent" panel in place of the
       game controls (`setDialog`, private); the move input says it instead.
+- [x] 4F.23 **The accessibility styles have their own stylesheet — Nikolay 2026-12-05, reviewing #2442.**
+      `static/accessibility.css`, linked from `base.html` after `site.css`, holds the move input,
+      the keyboard layer and the bughouse pocket layer's fill rule (from `pockets.css`, where only
+      the wrapper rule stays). `site.css` keeps one change: `.pocketrow, .cg-keyboard-pocket`, so
+      the pocket layer is sized by the very rule of the row it covers (4F.18) rather than a copy
+      that could drift. The two-board move inputs, always for screen readers only, are wrapped in
+      the existing `.sr-only` instead of repeating its rules for `#keyboard-move-a/b`.
+- [x] 4F.24 **The forum captcha plugs in with one call — Nikolay 2026-12-05, reviewing #2442.**
+      Supersedes the forum part of 4F.17. The explanation stays where upstream has it, after the
+      board; the heading before the board is the task itself ("White to checkmate in one move",
+      level from `renderCaptcha(level)`), and the visible label is `aria-hidden` so it is not
+      read twice. `accessibleBoard(chessground, variant, host)` in the new
+      `client/accessibility/accessibility.ts` builds the keyboard board and the summary into an
+      empty host; the result is announced with the summary's `setStatus` (respoken on a repeat
+      failure) instead of a live region and a failure counter in `forum.ts`. `placeAfter` moved
+      there from `gameCtrl.ts`. `forum.ts` 103 → 23 lines, `forum.css` keeps only
+      `position: relative`.
+      **Verified 2026-12-05:** reply captcha: h3 task heading, board, host with the 64-button layer
+      (exactly over the board) and the summary listing both sides; the label `aria-hidden`; the
+      explanation drawn to the right as upstream; a wrong move by keyboard (Kd4–e5) set the
+      status "Not a checkmate. Try again.", a second one re-announced it, and the layer showed the
+      king back on d4 after the reset.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
