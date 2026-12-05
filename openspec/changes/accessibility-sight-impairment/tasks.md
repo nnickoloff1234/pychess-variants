@@ -2368,6 +2368,22 @@ pages and the constructors between no longer carry it.
       explanation drawn to the right as upstream; a wrong move by keyboard (Kd4–e5) set the
       status "Not a checkmate. Try again.", a second one re-announced it, and the layer showed the
       king back on d4 after the reset.
+- [x] 4F.25 **The accessibility files tidied — Nikolay 2026-12-05, reviewing #2442.**
+      One way to re-announce: `respoken()` and `liveNotice()` exported from `boardSummary.ts` (the
+      module the others already import, so no import cycle) replace the keyboard board's and the
+      move input's own no-break-space toggles and live lines. The PR's hidden headings use the
+      existing `srHeading()`; the forum's `renderCaptcha` takes `'h2' | 'h3'`. `yourMove` is
+      `afterPositionChange`, which is what it means. `pocketView()`'s comment no longer says the
+      page places it. `keyAt(col, row)` holds the orientation formula `chooser()` and `squares()`
+      both had. `parseTyped` and `Typed` are no longer exported. The command types live with the
+      commands in `keyboardMoveCommands.ts`. `chooser()` is public and returns each choice's
+      piece, so the move input picks a typed move's promotion or gating choice from it instead of
+      reading `#extension_choice` a second time.
+      **Verified 2026-12-05:** gates; a finished round's hidden headings unchanged (Chat, Board,
+      Moves, Actions, Board: Summary); `l` three times on the keyboard board and `clock` twice in
+      the move input alternate the trailing no-break space; on analysis boards typed `e7e8q` played
+      e8=Q and `e7e8n` e8=N, and in S-chess `g1f3h` played Nf3/H (hawk gated on g1) and `g1f3`
+      with Enter played Nf3 without gating.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
