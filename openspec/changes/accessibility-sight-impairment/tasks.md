@@ -2324,6 +2324,28 @@ pages and the constructors between no longer carry it.
       its pocket before a switch; before the fix board A's layers sat beside `pocket10`/`pocket11`
       after it, now each stays beside its own, and after switching back. (The bottom pockets
       moving up after a switch happens with either version.)
+- [x] 4F.22 **The typed commands live in their own file — Nikolay 2026-12-05, reviewing #2442.**
+      `client/accessibility/keyboardMoveCommands.ts` builds each page's words (`roundCommands`,
+      `bughouseRoundCommands`, `puzzleCommands`) from what the controllers already expose, and
+      holds the move input's help sections, moved from `gameKeyboardHelp.ts`. Each controller
+      keeps a one-line `keyboardMoveCommands()`. Typed `draw` and `resign` send the same message
+      the buttons send once confirmed, and `draw` says "Draw offer sent", so `draw()` and
+      `resign()` in `roundCtrl.ts` are upstream again. Kept, with their `roundCtrl.ts` changes:
+      `zerk` through `goBerserk`, now public, the button's own handler given a name so the word
+      and the button share it (`berserk()` alone changes only the page, the server is told by
+      the handler); Enter confirming a correspondence move. `formatKeyLabel` keeps upstream's
+      replaces with word boundaries (and adds Escape) instead of the whole-name rewrite: "upv"
+      and "downv" stay as typed, "shift+left" still reads Shift+Left arrow. Existing-file diff
+      846 → 757 lines.
+      **Verified 2026-12-05:** gates; on a finished crazyhouse round typed `clock` read "White: 1
+      hour, Black: 1 hour", `who` the opponent's name, `help` opened the dialog listing clock,
+      who, /, help (no draw or resign once the game is over) and Escape gave focus back to the
+      input; every key the help dialogs use checked against the new labels. Live chess game
+      0PqDefzM between two harness windows: `help` listed draw and resign while it ran; typed
+      `draw` read "Draw offer sent" with no confirmation and the opponent saw "Your opponent
+      offers a draw"; typed `resign` ended it, "Black resigned • White won" in both windows.
+      Unlike the button, a typed draw does not show the "Draw offer sent" panel in place of the
+      game controls (`setDialog`, private); the move input says it instead.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
