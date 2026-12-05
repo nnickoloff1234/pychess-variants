@@ -2282,7 +2282,12 @@ pages and the constructors between no longer carry it.
       `display: inline` (`extensions.css`), whose box is the line, not the row — hence two rules.
       `pockets.css` now makes the bughouse wrapper a `max-content` block in every mode of both pages
       (one rule for three; desktop and short landscape were inline and matched only because the
-      flex strip shrank `.twoboards` to the pocket).
+      flex strip shrank `.twoboards` to the pocket). Why a block: an inline wrapper ignores a width
+      and makes a line box whose leading shows as a band between board and pocket (measured with
+      the strip rotated: inline 48.67px with a 28px gap, block 20.67px and none). `max-content`
+      because only the inner element carries the variant's real `--pocketLength`. The page prefixes
+      are specificity: `.cg-wrap` carries `.pocket` too, so the pocket rules match it; the rule ties
+      the analysis one above it and wins by order. (Kept here when the comment was cut, 4F.26.)
       **Verified 2026-12-05:** layer = pocket on crazyhouse and shogi analysis (width; 1px short as
       before, the pocket's padding) and in all four bughouse modes. Layout matrix at `8f2b3eda8`:
       9 failing rows before and after, same text; one after-run showed `drop-gameover-a` on D1-D6-C3,
@@ -2384,6 +2389,9 @@ pages and the constructors between no longer carry it.
       the move input alternate the trailing no-break space; on analysis boards typed `e7e8q` played
       e8=Q and `e7e8n` e8=N, and in S-chess `g1f3h` played Nf3/H (hawk gated on g1) and `g1f3`
       with Enter played Nf3 without gating.
+- [x] 4F.26 **Shorter CSS comments — Nikolay 2026-12-06, reviewing #2442.** The `site.css`
+      selector's comment is one short line; the `pockets.css` wrapper comment is two lines, its
+      measurements and reasoning moved into 4F.18.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
