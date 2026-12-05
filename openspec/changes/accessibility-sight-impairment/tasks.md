@@ -2398,6 +2398,17 @@ pages and the constructors between no longer carry it.
       `[placeholder, parts.underboard].flat()`. **Verified:** crazyhouse analysis underboard is
       the move input, then the tabs and panels as before; the embed of f9QBJFHJ has one heading,
       "Board" h1, and the 64-button layer.
+- [x] 4F.28 **One `showPosition` for a board's accessible views — Nikolay 2026-12-06, reviewing #2442.**
+      `updateBoardSummary()` (from #2377) stays the one per-controller decision, whether the status
+      is the game's result; what follows a new position for the summary, the keyboard board and
+      the move input is `showPosition(ctrl, lastMove)` in `accessibility.ts`. The two overrides
+      (puzzle, bughouse board) had copied the base minus `keyboardMove.positionChanged()`, so a
+      move typed ahead on a bughouse board waited for another key; in a puzzle the reply is played
+      synchronously inside the player's move, so nothing was ever typed ahead there.
+      **Verified 2026-12-06:** gates; puzzle kbpz1 e4 then Nf3 typed in one go, both played,
+      "Best move! Keep going..."; live bughouse game JuqKhTeD: board A Black typed `e5` while White
+      was to move (text held, e5 empty), White's `e4` arrived and `e5` was played at once in both
+      windows (layer and move list).
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
