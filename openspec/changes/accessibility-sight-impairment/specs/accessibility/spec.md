@@ -81,8 +81,6 @@ returning to the square last left. While it has focus:
 - the arrow keys SHALL move one square, up always away from the user, reading each square with its
   piece, with a short sound at the edge;
 - Enter or Space SHALL pick up one of the user's pieces, and on another square play the move;
-- the number keys SHALL jump to a rank (0 for the tenth) and Shift with a number to a file; a piece
-  letter SHALL jump to the next piece of that kind, Shift going back;
 - M SHALL read the legal moves of the piece on the square, L the last move and T both clocks;
 - promotion and gating choices SHALL be reachable with the arrow keys, Enter choosing and Escape
   taking the move back;

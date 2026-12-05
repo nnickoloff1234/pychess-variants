@@ -2288,6 +2288,13 @@ views, not one composed view: the pockets sit apart from the board, with clocks 
       in the `beside` home, no visual effect there), and a second after-run matched the baseline in
       every fact. Known, unchanged: a mansindam puzzle (8 pocket roles) draws one row of 8 while the
       layer uses `pocketShape`'s two rows of 4.
+- [x] 4F.19 **No number or letter jumps — Nikolay 2026-12-05, reviewing #2442.**
+      The jumps worked in chessground's coordinates and role letters while the buttons speak the
+      variant's notation and piece names: in shogi `9` reached the row read as rank 1 and Shift+1
+      the file read as 9, a letter could not be learnt from the spoken name, and `l`/`m` (lance,
+      met) were taken by the commands. Arrows, Enter and `m` play a game. `jumpToLine`,
+      `jumpToPiece` and `command()` are gone; `onKey` handles the arrows and `l`/`t`/`m` itself.
+      Removed from the spec and the guide.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
