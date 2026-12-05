@@ -2273,6 +2273,21 @@ views, not one composed view: the pockets sit apart from the board, with clocks 
       round and the forum reply captcha; layouts unchanged on desktop, the phone window and the
       forum; Orca: "Board heading level 2", Tab, "e1 White king push button"; on the forum "White
       to checkmate in one move heading level 3", "Board heading level 4", Tab, "d4 White king".
+- [x] 4F.18 **The stylesheet sizes the pocket layer — Nikolay 2026-12-05, reviewing #2442.**
+      `renderPocket` chose `100%` or a `calc` by whether `boardName` was empty. Now it only sets its
+      variant's `--files`, `--ranks`, `--pocketLength`, `--piecerows`; single-board pages size it by
+      the `.pocketrow` rule itself, two-board pages fill the wrapper. The single-board wrapper stays
+      `display: inline` (`extensions.css`), whose box is the line, not the row — hence two rules.
+      `pockets.css` now makes the bughouse wrapper a `max-content` block in every mode of both pages
+      (one rule for three; desktop and short landscape were inline and matched only because the
+      flex strip shrank `.twoboards` to the pocket).
+      **Verified 2026-12-05:** layer = pocket on crazyhouse and shogi analysis (width; 1px short as
+      before, the pocket's padding) and in all four bughouse modes. Layout matrix at `8f2b3eda8`:
+      9 failing rows before and after, same text; one after-run showed `drop-gameover-a` on D1-D6-C3,
+      traced to an existing load-time race (set then cleared ~100ms apart at 820x640, never cleared
+      in the `beside` home, no visual effect there), and a second after-run matched the baseline in
+      every fact. Known, unchanged: a mansindam puzzle (8 pocket roles) draws one row of 8 while the
+      layer uses `pocketShape`'s two rows of 4.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
