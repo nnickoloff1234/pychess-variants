@@ -1975,6 +1975,8 @@ the controller's constructor, which calls `attach(chessground, boardSummary)` �
 (4CD.3) labels the board too — and `update()` wherever the summary updates and on a flip. Three
 views, not one composed view: the pockets sit apart from the board, with clocks and players between.
 `f` is not handled; it bubbles to the existing Mousetrap flip. 4F.11's first pass is confirmed.
+**Superseded 2026-12-05 by 4F.20:** `GameController` constructs and places the layers itself; the
+pages and the constructors between no longer carry it.
 
 - [x] 4F.1 **DONE 2026-10-25, round page only (the other pages are 4F.12).** `ChessgroundKeyboard`
       in `client/accessibility/chessgroundKeyboard.ts`, constructed in `round.ts` and passed
@@ -2295,6 +2297,33 @@ views, not one composed view: the pockets sit apart from the board, with clocks 
       met) were taken by the commands. Arrows, Enter and `m` play a game. `jumpToLine`,
       `jumpToPiece` and `command()` are gone; `onKey` handles the arrows and `l`/`t`/`m` itself.
       Removed from the spec and the guide.
+- [x] 4F.20 **`GameController` places the keyboard layers — Nikolay 2026-12-05, reviewing #2442.**
+      Every page built the layer, put its three views in its markup and passed it through
+      `runGround()` and each controller constructor down to `GameController`: about 150 lines over
+      14 existing files, only so the page and the controller could share one object. The
+      controller already holds everything the layer needs (variant, board name, `el`, `pocket0`,
+      `pocket1`, chessground, summary), so it now constructs it and puts each view right after the
+      element it covers (`placeAfter`), the same DOM position the pages used. The pages keep only
+      what is theirs: the headings (now before `div.cg-wrap`) and the move input. `runGround()`,
+      the controller constructors, `GameController`'s signature with its defaults, `studyView.ts`
+      and `analysisPageSmoke.test.ts` are upstream again. Existing-file diff 1039 → 846 lines.
+      Checked before: no page re-renders `#mainboard`, `#bugboard`, `.round-app` or a pocket
+      wrapper after load; the study chapter switch re-patches them from `toVNode`, which drops
+      the old layers before the new controller places its own.
+      **Verified 2026-12-05:** gates; layer after `div.cg-wrap`, heading before it, pocket layers
+      the pocket's size, on chess / crazyhouse / bughouse analysis, puzzle, single and bughouse
+      round, study; study chapters zh → chess → zh → chess keep one board and two pocket layers,
+      pocket buttons follow the variant, a move on the new chapter's layer is read. Layout matrix
+      286 rows, 9 failing before and after, same rows; changed facts are the known
+      `drop-gameover-a` flip (D1–D6 C3) and, on P1–P6 landscape C4, only the names of the
+      equidistant elements in the proximity warnings, the distances unchanged.
+- [x] 4F.21 **A board switch moves the pocket layers too — found 2026-12-05 checking 4F.20.**
+      The two-board analysis page's `switchBoards()` swapped `#pocket00`/`#pocket10` (and 01/11)
+      out of their wrappers, leaving each keyboard layer beside the other board's pocket. It swaps
+      the wrappers now, so each layer moves with its pocket. **Verified:** each layer tagged with
+      its pocket before a switch; before the fix board A's layers sat beside `pocket10`/`pocket11`
+      after it, now each stays beside its own, and after switching back. (The bottom pockets
+      moving up after a switch happens with either version.)
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
