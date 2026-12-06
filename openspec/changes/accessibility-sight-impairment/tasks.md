@@ -2413,10 +2413,15 @@ pages and the constructors between no longer carry it.
       modules (`gameKeyboardHelp.ts`, `analysis/keyboardHelp.ts`) and three controller wrappers
       (`GameController`, `AnalysisController`, `TwoBoardController`) repeated the same view, key
       labels, show/hide, focus return and Escape/`?`/Tab trap; `analysis.css` repeated the dialog's
-      CSS. Now `client/keyboardHelp.ts` (the game module, renamed) holds a `KeyboardHelp` class the
-      page constructs with its sections; `analysis/keyboardHelp.ts` keeps only the analysis list
-      (and re-exports `isKeyboardHelpShortcut`, so its test is untouched); `GameController` has
-      `keyboardHelpSections()`, which `AnalysisController` overrides; analysis's second `?` opener
+      CSS. Now `client/keyboardHelp.ts` (the game module, renamed) holds the content as well as
+      the dialog: an abstract `KeyboardHelp` (view, labels, show/hide, focus, trap; the move
+      input's sections pulled from `accessibility/keyboardMoveCommands.ts`) and one subclass per
+      kind of page, which is how a page says which it is: `GameKeyboardHelp`,
+      `AnalysisKeyboardHelp`, `TwoBoardKeyboardHelp` (its own board's move input). Callers hold no
+      content: `GameController` creates a `GameKeyboardHelp`, `AnalysisController` replaces it with
+      an `AnalysisKeyboardHelp`, `TwoBoardController` creates the page's one.
+      `analysis/keyboardHelp.ts` is deleted (its test imports from `client/keyboardHelp.ts` now,
+      its assertions unchanged); analysis's second `?` opener
       (a capture listener, older than the base's Mousetrap `?`) is gone; the 88-line
       `.analysis-keyboard-help` copy is deleted. Key labels are the analysis superset (Home, End,
       Shift, Space). Replaces the deferred proposal `merge-keyboard-help-dialogs`, deleted.
@@ -2426,7 +2431,10 @@ pages and the constructors between no longer carry it.
       swallowed while open, Escape closes and focus returns to the square, `?` twice opens and
       closes; `?` with focus on the body on analysis; `help` typed in the move input on analysis
       and on bughouse analysis, Escape back into the input; one dialog after a study chapter switch;
-      the analysis dialog's computed style as before (fixed, z 1300, 720px content).
+      the analysis dialog's computed style as before (fixed, z 1300, 720px content). Again with the
+      subclasses: the same sections per page, "Flip boards" on bughouse, "Copy position reference"
+      on analysis, `help` typed in the move input and Escape back into it on bughouse, analysis and
+      a round.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
