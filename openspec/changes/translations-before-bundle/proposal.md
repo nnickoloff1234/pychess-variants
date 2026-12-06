@@ -39,25 +39,41 @@ in English**, although `lang/hu/LC_MESSAGES/client.po` has `msgstr "Játék kate
 Load the language's catalogue with a classic `<script>` before the bundle; the browser runs scripts
 in order, so it is there before any module code runs.
 
-1. **`lang/po2json.sh`** also writes `static/lang/<lang>/LC_MESSAGES/client.js`:
-   `window.PYCHESS_I18N = <the same JSON>;` (German `client.json` is ~30 KB). Keep `client.json`
-   if anything else reads it; otherwise replace it.
-2. **`templates/base.html`**: `<script src="{{ static(...client.js) }}">` for the session language
-   just before `{% block js %}` (line ~167) — one place, ahead of every page's bundle tag. English
-   (no catalogue) emits nothing, or an empty catalogue.
+1. **`lang/po2json.sh`** writes `static/lang/<lang>/LC_MESSAGES/client.js`,
+   `window.PYCHESS_I18N = <the JSON>;`, **in place of** `client.json`: `main.ts` is its only reader,
+   so there stays one generated file per language.
+2. **`templates/base.html`**: `<script src="{{ local_static(...client.js) }}">` for the session
+   language just before `{% block js %}` — one place, ahead of every page's bundle tag, versioned and
+   served like the bundle (findings.md).
 3. **`client/i18n.ts`**: load `window.PYCHESS_I18N` into the `gettext()` instance and set the
    locale when the module is created. `i18n.ts` is imported by nearly every module, so it is
    evaluated first.
 4. **`client/main.ts`**: remove `loadTranslations()` and its `fetch`; call `start()` directly. The
-   early `initTopNavDisclosures()` special case and its comment can go back to normal order.
-5. **Cleanup the constraint made necessary:**
+   early `initTopNavDisclosures()` special case and its comment go back to normal order.
+5. **Translate where the string is written.** With `_()` working at load, the five English-only
+   places become correct with no change of their own, and the workarounds go:
    - `pieceName()` and `presetLabel()` return the table entry without their second `_()`;
-   - `translatedGameCategory` becomes correct with no change (verify in Hungarian);
-   - the marker-only lists in `i18n.ts`: delete each one whose strings are now written with `_()`
-     where they are used; keep any that still mark strings built from runtime data (e.g. a
-     variant name looked up by key) — check each list's actual consumers before deleting.
+   - **all five marker-only lists in `i18n.ts` are deleted** (decided 2026-12-06, one PR):
+     - piece names: already marked in the piece-name tables, deleted outright;
+     - variant display names and tooltips: `displayName: _('…')` and `tooltip: _('…')` in the
+       variant table, and the getters drop their `_()`. A variant that has no `displayName` and
+       whose name the list marked gets an explicit `displayName: _('<name>')`, so every existing
+       translation keeps its msgid. A beta suffix stays outside the msgid
+       (`_('supply chess') + ' ᴮᴱᵀᴬ'`), which is the msgid translators already have;
+     - colours: `colors.first` is a key (gauge and chart colours, the side icon's CSS class, the
+       shogi sente/gote test), so it stays English; a `colorName()` table in `variantColor.ts`,
+       typed `Record<ColorName, string>` so a new colour cannot lack a name, replaces
+       `_(variant.colors.first)` at its 14 call sites;
+     - alternative start names: the name is a key too (KIF paste matching, the handicap suffix
+       test), so it stays English; an `alternateStartLabel()` beside `alternateStartName()` in
+       `view.ts` holds the 26 names and is used by the lobby, the game info and the profile,
+       which today show the name in English.
+6. **Two defects of the same kind, fixed while here:**
+   - the challenge decline reasons are marked nowhere and so never translated; they are written
+     twice (`challengeView.ts`, `directChallenge.ts`) and become one marked table;
+   - bughouse's lobby tooltip is the placeholder `'bughousebughousebughousebughouse.'`.
 
-## Open questions — measure, don't assume
+## Open questions — answered 2026-12-06 in `findings.md`
 
 - **Cache busting.** `static()` versions URLs? The catalogue must refresh when translations update,
   like the bundle does.
@@ -71,8 +87,10 @@ in order, so it is there before any module code runs.
 
 ## Impact
 
-- `lang/po2json.sh`, `templates/base.html`, `client/i18n.ts`, `client/main.ts`,
-  `client/pieceNames.ts`, `client/variants.ts`; possibly `server/` if the template needs a helper
-  for the catalogue URL.
-- No new strings. Fixes "Game Category" in every language that translates it.
+- `lang/po2json.sh`, `static/lang/*/LC_MESSAGES/client.{json→js}`, `templates/base.html`,
+  `client/i18n.ts`, `client/main.ts`, `client/variants.ts`, `client/variantColor.ts`,
+  `client/view.ts` and the call sites of colour and start names, `client/challengeView.ts`,
+  `client/directChallenge.ts`, `client/two-board/round/chatPresets.ts`. No server change.
+- New msgids only where a string was never marked (the drifted display names and tooltips, the
+  decline reasons, the bughouse tooltip). Fixes five English-only places (findings.md).
 - Upstream decision: it changes how every page starts.
