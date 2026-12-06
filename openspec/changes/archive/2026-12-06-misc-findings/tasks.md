@@ -9,25 +9,31 @@ be struck with the reason.
 grow: a new finding gets appended only if it is genuinely unowned, and anything with an obvious
 home goes straight there instead.
 
-## 1. The draw offer tells the offerer nothing
+## 1. The draw offer tells the offerer nothing — DONE 2026-12-06
 
-- [ ] 1.1 Check the PARTNER's view first, because it may change what the finding is. A bughouse
+Resolved by reading the code; the comment was the fault, not the page. The server sends the offer to
+all four players (`wsr_bug.py`, `full=True`), both members of the offering team get `offering`,
+which DISABLES their Draw button (`roundControls.ts`), and the opponents get the green "Accept
+draw". A move by the team asked declines it (`utils_bug.py`, "Draw offer rejected" to all four); a
+move by the offering team does not. Both have been so since 2026-08-22, before the 2026-09-26
+measurement, which matched the code but did not record `disabled`. Nikolay: no cancel needed, the
+opponents move on two boards, so an offer cannot linger. The `round.ts` comment now says this.
+
+- [x] 1.1 Check the PARTNER's view first, because it may change what the finding is. A bughouse
       draw is a team offer (`bughouse-team-offers`); if the offerer's partner is prompted to
       confirm, the offerer's own silence may be deliberate rather than missing. Not measured on
       2026-09-26 — only the offerer and one opponent were read.
-- [ ] 1.2 Decide whether `round.ts`'s comment describes an intent that was never carried out, or a
+- [x] 1.2 Decide whether `round.ts`'s comment describes an intent that was never carried out, or a
       behaviour that was lost with `.bug-offer-dialog`. The wording — "a look on the control that
       made it" — reads as the former, and the look is measurably on the control that did not.
-- [ ] 1.3 Then either give it a change of its own (offerer feedback, and something to cancel with)
+- [x] 1.3 Then either give it a change of its own (offerer feedback, and something to cancel with)
       or correct the comment to describe what the page actually does. **Do not leave both.**
 
-## 2. No re-cascade when the game ends
+## 2. No re-cascade when the game ends — MOVED 2026-12-06
 
-- [ ] 2.1 Settle the cheap question: does `place()` run at all on the game-over swap? Instrument it
-      and end a game. If it runs and reaches the same answer, this is closed as not a defect and
-      the measurement is worth keeping.
-- [ ] 2.2 If it does NOT run, that is `idempotent-layout-pass`'s subject — it owns what a pass may
-      read and when one runs. Move it there with the 2026-09-26 numbers rather than restating them.
+Moved to `tools-arrangement-review`. Reading the code showed it is one case of a class (the pass
+runs only when a watched element resizes, and the game-over class it reads does not), so it needs
+a review of the whole arrangement rather than a fix here. The research went with it.
 
 ## 3. The zoneA tools home removal is recorded nowhere — DONE 2026-09-26
 
@@ -40,25 +46,19 @@ home goes straight there instead.
       reason rather than carried into a successor.
 - [x] 3.3 Section struck. It was a transcription task and the transcription is done.
 
-## 4. The zoneB2 collision
+## 4. The zoneB2 collision — MOVED 2026-12-06
 
-- [ ] 4.1 Determine whether the cascade GUARANTEES `drop-tools2` in the analysis page's
-      `tools-below` home, or whether it merely happens to hold for the 30 viewports the matrix
-      walks. Reading `place()` should answer it without a browser.
-- [ ] 4.2 If it is guaranteed, say so in the stylesheet beside both rules and close this. A rule
-      that is safe by a coincidence nobody wrote down is the shape of `rightcol` and of the
-      `df988e68b` phantom band — the coincidence is not the problem, the silence about it is.
-- [ ] 4.3 If it is not guaranteed, add the matrix row that reaches it — analysis, landscape,
-      `tools-below`, without `drop-tools2` — and let the bed report the overlap. That row does not
-      exist today, which is why the collision is unproven rather than confirmed.
+Moved to `tools-arrangement-review` as a known issue for the rework: the rules are safe only
+because of a runtime decision nothing guarantees, so it is part of the arrangement mess rather
+than a CSS fix on its own. Demonstrated there by forcing it.
 
-## 5. Draw and resign sizing — DONE 2026-09-26
+## 5. Draw and resign sizing — DONE 2026-09-26, 5.2 moved 2026-12-06
 
 - [x] 5.1 Answered yes and implemented in `portrait-tools-arrangement` (its section 1b). The cause
       was that they followed nothing: `site.css:2276` gave them a flat `height: 40px` from the
       single-board page, so they were the tallest thing in the bar and set its row — costing
       8.07/7.47/8.15/12.31px in the four harness windows. They now take the tablist's height.
-- [ ] 5.2 STILL OPEN, and worth keeping: the bed has no check that the controls match the tabs, so
+- [x] 5.2 MOVED 2026-12-06 to `layout-matrix-bed` 3.4. the bed has no check that the controls match the tabs, so
       the two can drift apart again silently. It does check tap targets against 24px, which would
       catch them going too SMALL but not too large. Belongs in `layout-matrix-bed`.
 

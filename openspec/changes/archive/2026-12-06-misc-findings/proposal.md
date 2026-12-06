@@ -41,7 +41,9 @@ as the recipient.
 the offerer's PARTNER is shown anything was not checked, and the answer changes what "no feedback"
 means — if the partner is prompted to confirm, the offerer's own silence may be deliberate.
 
-### 2. The arrangement does not re-cascade when the game ends
+### 2. The arrangement does not re-cascade when the game ends — MOVED 2026-12-06
+
+Moved to `tools-arrangement-review`, with the research below.
 
 Measured 2026-09-26 in three modes at once, by a recorder sampling every 120ms and keeping only the
 rows where geometry changed. At the moment the game ended:
@@ -85,7 +87,9 @@ zone B from a placed home**, so the region a part is offered no longer depends o
 `what-zone-a-is-for` carried 43 open tasks about zone A and mentioned none of this. Two of them
 turned out to be moot because of it, which is exactly the cost of leaving a commit unrecorded.
 
-### 4. A `zoneB2` collision on the analysis page that never fires
+### 4. A `zoneB2` collision on the analysis page that never fires — MOVED 2026-12-06
+
+Moved to `tools-arrangement-review` as a known issue for the rework.
 
 Two rules assign the same named area to two different elements:
 

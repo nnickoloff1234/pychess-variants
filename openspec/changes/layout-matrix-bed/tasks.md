@@ -42,10 +42,16 @@ runs are comparable. It does not drive the four-window docker harness and must n
 - [ ] 3.1 **No row reaches the analysis page's `tools-below` home without `drop-tools2`.** All 12
       landscape rows in that home carry it, which moves the controls panel out of `zoneB2` and
       leaves the tab list alone there. Two stylesheet rules assign both elements to `zoneB2`, so
-      the collision is unprovable either way without such a row — see `misc-findings`.
+      the collision is unprovable either way without such a row — see `tools-arrangement-review`,
+      design.md, where it now lives as a known issue (forced and demonstrated 2026-12-06).
 - [ ] 3.2 Decide whether the bed should enumerate arrangements it cannot reach by viewport, or
       whether an unreachable arrangement is by definition not worth a rule. This is the general
       form of 3.1 and the answer decides how the bed grows.
+- [ ] 3.4 **No check that Draw and Resign match the tabs.** From `misc-findings` 5.2, moved
+      2026-12-06. Since `portrait-tools-arrangement` 1b they take the tab strip's height instead
+      of `site.css`'s flat 40px, but nothing would notice if the two drifted apart again: the bed
+      checks tap targets against 24px, which catches too SMALL, not too large. Add a per-row check
+      that the control buttons and the tab buttons in one row have the same height.
 - [ ] 3.3 The `100x50` zoom variants named by older findings no longer exist as rows. Establish
       whether they were dropped deliberately and say so in `viewports.py`, because two archived
       findings point at rows that cannot be re-checked.
