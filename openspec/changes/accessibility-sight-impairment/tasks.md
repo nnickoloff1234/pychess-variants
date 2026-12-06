@@ -2409,6 +2409,24 @@ pages and the constructors between no longer carry it.
       "Best move! Keep going..."; live bughouse game JuqKhTeD: board A Black typed `e5` while White
       was to move (text held, e5 empty), White's `e4` arrived and `e5` was played at once in both
       windows (layer and move list).
+- [x] 4F.29 **One keyboard help component — Nikolay 2026-12-06, reviewing #2442.** Two dialog
+      modules (`gameKeyboardHelp.ts`, `analysis/keyboardHelp.ts`) and three controller wrappers
+      (`GameController`, `AnalysisController`, `TwoBoardController`) repeated the same view, key
+      labels, show/hide, focus return and Escape/`?`/Tab trap; `analysis.css` repeated the dialog's
+      CSS. Now `client/keyboardHelp.ts` (the game module, renamed) holds a `KeyboardHelp` class the
+      page constructs with its sections; `analysis/keyboardHelp.ts` keeps only the analysis list
+      (and re-exports `isKeyboardHelpShortcut`, so its test is untouched); `GameController` has
+      `keyboardHelpSections()`, which `AnalysisController` overrides; analysis's second `?` opener
+      (a capture listener, older than the base's Mousetrap `?`) is gone; the 88-line
+      `.analysis-keyboard-help` copy is deleted. Key labels are the analysis superset (Home, End,
+      Shift, Space). Replaces the deferred proposal `merge-keyboard-help-dialogs`, deleted.
+      **Verified 2026-12-06:** gates; `?` on a live bughouse round, a finished round, chess,
+      crazyhouse and bughouse analysis, study, embed and puzzle: the page's own sections (analysis
+      ones with Home, End, Shift labels; no move-input sections on the embed), focus on Close, `f`
+      swallowed while open, Escape closes and focus returns to the square, `?` twice opens and
+      closes; `?` with focus on the body on analysis; `help` typed in the move input on analysis
+      and on bughouse analysis, Escape back into the input; one dialog after a study chapter switch;
+      the analysis dialog's computed style as before (fixed, z 1300, 720px content).
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
