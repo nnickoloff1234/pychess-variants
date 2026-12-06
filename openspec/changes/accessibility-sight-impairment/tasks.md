@@ -2435,6 +2435,17 @@ pages and the constructors between no longer carry it.
       subclasses: the same sections per page, "Flip boards" on bughouse, "Copy position reference"
       on analysis, `help` typed in the move input and Escape back into it on bughouse, analysis and
       a round.
+- [x] 4F.30 **A study chapter switch duplicated the move input and the board summary — found in
+      the 2026-12-06 full test.** The switch keeps `under-board` and the summary, so the new
+      controller's `KeyboardMove` and `BoardSummaryView` found the previous controller's content by
+      id and patched over it. snabbdom reads a plain element as an empty vnode, so the new children
+      were added beside the old: two inputs, the first one dead (its listeners belong to the
+      destroyed controller) and the one `m` focuses; the summary listed the old chapter's position,
+      then the new one. Each component now empties its placeholder before filling it
+      (`el.replaceChildren()`), a no-op on every first fill. The summary half dates from #2377.
+      **Verified 2026-12-06:** gates; study zh → chess → zh: one input, one summary each time, `m`
+      reaches the live input and typed `d4` plays; analysis, puzzle, embed, round and two-board
+      analysis unchanged (one input per board, one summary each).
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
