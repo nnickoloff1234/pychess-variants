@@ -2566,9 +2566,9 @@ change, not an afterthought**: a keyboard interface nobody can discover is not u
       context before and after in browse mode, or the path taken when tabbing, tells them apart. See
       4G.7.
 
-- [ ] 5b.5 **Nikolay, at his own keyboard (asked 2026-11-14):** Tab into the board on a few pages,
+- [x] 5b.5 **Dropped 2026-12-06 (Nikolay: nothing left to check at a real keyboard).** **Nikolay, at his own keyboard (asked 2026-11-14):** Tab into the board on a few pages,
       including an embed (`/embed/<gameId>`), and move with the arrows, to see how it looks and feels.
-- [ ] 5b.4 **The board in browse mode, at a real keyboard (from 4F.14).** CDP keys bypass the
+- [x] 5b.4 **Dropped 2026-12-06, as 5b.5.** **The board in browse mode, at a real keyboard (from 4F.14).** CDP keys bypass the
       screen reader, so whether a real arrow in NVDA/JAWS/Orca browse mode reaches the board, or
       only moves the reading cursor, is unknown; the guide tells users to switch to focus mode.
       Nikolay first, then our user.
