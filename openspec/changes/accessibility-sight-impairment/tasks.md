@@ -2446,6 +2446,21 @@ pages and the constructors between no longer carry it.
       **Verified 2026-12-06:** gates; study zh → chess → zh: one input, one summary each time, `m`
       reaches the live input and typed `d4` plays; analysis, puzzle, embed, round and two-board
       analysis unchanged (one input per board, one summary each).
+- [x] 4F.31 **Three more from the 2026-12-06 full test.**
+      (1) Two-board analysis: the board summary named the wrong team as resigning. The constructor
+      built the status before `result` was set, and the analysis page never rebuilds it; the
+      constructor now reads `result` from the page data next to `status`. Dates from #2377.
+      (2) Forum captcha: "Last move" stayed "Initial position", because the summary's position was
+      set once, at mount. `accessibleBoard()` now returns `update(lastMove)` (summary and keyboard
+      layer together), which replaces forum's two `keyboard.update()` calls: the move by its
+      squares ("e4e8"; the captcha has no notation), and `undefined` when a wrong move is taken
+      back.
+      (3) `roundCommands` no longer checks for spectators: only players have the input.
+      **Verified 2026-12-06:** gates; bughouse analysis `ccmT7BDo`: the summary status matches the
+      visible one; captcha: a wrong move reads "e4e5", then "Initial position" after the reset;
+      the mate reads "Last move: e4e8", "Status: Checkmate."; live round `0WowgA5J`: `who` for both
+      players, a spectator has no input, after a typed `resign` the help keeps `clock` and `who`
+      and drops `draw` and `resign`.
 
 ### 4Z. LAST — the guide for blind users. Added by Nikolay 2026-10-10.
 
